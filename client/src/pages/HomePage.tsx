@@ -1,3 +1,4 @@
+import React from "react";
 import Sliders from "../components/Sliders/Slider";
 import Categories from "../components/Categories/Categories";
 import Products from "../components/Products/Products";

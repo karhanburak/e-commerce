@@ -1,11 +1,10 @@
-import PropTypes from "prop-types";
-import { useContext } from "react";
-import { CartContext } from "../../context/CartProvider";
-import "./ProductItem.css";
+import React from "react";
+import { useCartProvider } from "../../hooks/useCartProvider";
 import { Link } from "react-router-dom";
+import "./ProductItem.css";
 
 const ProductItem = ({ productItem }) => {
-  const { cartItems, addToCart } = useContext(CartContext);
+  const { cartItems, addToCart } = useCartProvider();
 
   const filteredCart = cartItems.find(
     (cartItem) => cartItem._id === productItem._id
@@ -81,8 +80,3 @@ const ProductItem = ({ productItem }) => {
 };
 
 export default ProductItem;
-
-ProductItem.propTypes = {
-  productItem: PropTypes.object,
-  setCartItems: PropTypes.func,
-};

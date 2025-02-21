@@ -1,11 +1,10 @@
-import PropTypes from "prop-types";
+import React, { useRef } from "react";
+import { useCartProvider } from "../../../hooks/useCartProvider";
 import "./Info.css";
-import { useContext, useRef } from "react";
-import { CartContext } from "../../../context/CartProvider";
 
 const Info = ({ singleProduct }) => {
   const quantityRef = useRef();
-  const { addToCart, cartItems } = useContext(CartContext);
+  const { addToCart, cartItems } = useCartProvider();
   const originalPrice = singleProduct.price.current;
   const discountPercentage = singleProduct.price.discount;
 
@@ -139,7 +138,3 @@ const Info = ({ singleProduct }) => {
 };
 
 export default Info;
-
-Info.propTypes = {
-  singleProduct: PropTypes.object,
-};

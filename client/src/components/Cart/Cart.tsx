@@ -1,5 +1,5 @@
-import { useContext } from "react";
-import { CartContext } from "../../context/CartProvider";
+import React from "react";
+import { useCartProvider } from "../../hooks/useCartProvider";
 import "./Cart.css";
 import CartCoupon from "./CartCoupon";
 import CartProgress from "./CartProgress";
@@ -7,7 +7,7 @@ import CartTable from "./CartTable";
 import CartTotals from "./CartTotals";
 
 const Cart = () => {
-  const { cartItems } = useContext(CartContext);
+  const { cartItems } = useCartProvider();
   return (
     <section className="cart-page">
       <div className="container">

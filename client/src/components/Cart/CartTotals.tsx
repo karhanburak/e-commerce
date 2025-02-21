@@ -1,9 +1,9 @@
-import { useContext, useState } from "react";
-import { CartContext } from "../../context/CartProvider";
+import React, { useState } from "react";
+import { useCartProvider } from "../../hooks/useCartProvider";
 
 const CartTotals = () => {
   const [fastCargoChecked, setFastCargoChecked] = useState(false);
-  const { cartItems } = useContext(CartContext);
+  const { cartItems } = useCartProvider();
 
   const cartItemTotals = cartItems.map((item) => {
     const itemTotal = item.price * item.quantity;

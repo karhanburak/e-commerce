@@ -1,17 +1,22 @@
-import GlobalNotification from "../GlobalNotification/GlobalNotification";
+import React, { useEffect, useState } from "react";
+import GlobalNotification from "../GlobalNotification/globalNotification";
 import HeaderRight from "./HeaderRight/HeaderRight";
 import { NavLink, useLocation } from "react-router-dom";
+import { useMainLayoutProvider } from "../../hooks/useMainLayoutProvider";
 import "./Header.css";
 
-// eslint-disable-next-line react/prop-types
-function Header({ setIsSearchShow }) {
+interface HeaderProps {
+  setIsSearchShow: (value: boolean) => void;
+}
+
+function Header() {
   const { pathname } = useLocation();
-  // console.log(window.location);
-  
+  const { isScrolled } = useMainLayoutProvider();
+
   return (
     <header>
       <GlobalNotification status={false} /> {/* Will be added a function to handle the state of Global Notification*/}
-      <div className="header-row">
+      <div className={`header-row ${isScrolled ? "scrolled" : ""}`}>
         <div className="container">
           <div className="header-wrapper">
             <div className="header-mobile">
@@ -19,13 +24,12 @@ function Header({ setIsSearchShow }) {
             </div>
             <div className="header-left">
               <NavLink to={"/"} className="logo">
-                {/* <img src="../../../public/img/header/zip_logo_neww.jpg" alt="#" style={{width:"120px"}} /> */}
                 LOGO
               </NavLink>
             </div>
             <div className="header-center" id="sidebar">
               <nav className="navigation">
-                <ul className="menu-list">
+                <ul className={`menu-list ${isScrolled ? "scrolled" : ""}`}>
                   <li className="menu-list-item">
                     <NavLink
                       to={"/"}

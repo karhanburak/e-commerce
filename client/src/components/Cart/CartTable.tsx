@@ -1,9 +1,9 @@
-import { useContext } from "react";
+import React from "react";
 import CartItem from "./CartItem";
-import { CartContext } from "../../context/CartProvider";
+import { useCartProvider } from "../../hooks/useCartProvider";
 
 const CartTable = () => {
-  const { cartItems } = useContext(CartContext);
+  const { cartItems } = useCartProvider();
   return (
     <table className="shop-table">
       <thead>
@@ -18,7 +18,7 @@ const CartTable = () => {
       </thead>
       <tbody className="cart-wrapper">
         {cartItems.map((item) => (
-          <CartItem cartItem={item} key={item._id} />
+          <CartItem key={item._id} cartItem={item} />
         ))}
       </tbody>
     </table>

@@ -1,6 +1,9 @@
+import React from "react";
+import { useMainLayoutProvider } from "../../hooks/useMainLayoutProvider";
 import './Dialog.css'
 
-const Dialog = ({isDialogShow, setIsDialogShow}) => {
+const Dialog = () => {
+  const { isDialogShow, handleDialog } = useMainLayoutProvider();
   const handleCloseDialog = (e) => {
     const control = e.target.checked
     localStorage.setItem('data', JSON.stringify(!control))
@@ -9,7 +12,7 @@ const Dialog = ({isDialogShow, setIsDialogShow}) => {
   return (
     <div className={`modal-dialog ${isDialogShow ? 'show' : ''}`}>
       <div className="modal-content">
-        <button className="modal-close" onClick={() => setIsDialogShow(false)}>
+        <button className="modal-close" onClick={handleDialog}>
           <i className="bi bi-x"></i>
         </button>
         <div className="modal-image">

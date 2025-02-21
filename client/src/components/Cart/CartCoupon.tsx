@@ -1,6 +1,6 @@
 import { message } from "antd";
 import { useContext, useState } from "react";
-import { CartContext } from "../../context/CartProvider";
+import { CartContext } from "../../hooks/useCartProvider";
 
 const CartCoupon = () => {
   const [couponCode, setCouponCode] = useState("");
