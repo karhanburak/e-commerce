@@ -6,7 +6,7 @@ import "./HeaderRight.css";
 
 export default function HeaderRight() {
   const { cartItems } = useCartProvider();
-  const { isScrolled, handleSearch } = useMainLayoutProvider();
+  const { isScrolled, handleSearchDialog } = useMainLayoutProvider();
   const user = localStorage.getItem("user");
 
   return (
@@ -15,7 +15,7 @@ export default function HeaderRight() {
         <NavLink to={"/auth"} className="header-account" title="Profile">
           <i className={`bi bi-person ${isScrolled ? "" : "white-icon"}`}></i>
         </NavLink>
-        <button className="search-button" onClick={handleSearch}>
+        <button className="search-button" onClick={handleSearchDialog}>
           <i className={`bi bi-search ${isScrolled ? "" : "white-icon"}`}></i>
         </button>
         <NavLink to={"/admin"}>

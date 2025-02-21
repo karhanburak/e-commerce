@@ -1,16 +1,12 @@
-import PropTypes from "prop-types";
+import React, {useState} from "react";
+import { useMainLayoutProvider } from "../../hooks/useMainLayoutProvider";
 import { message } from "antd";
 import "./Search.css";
-import { useState } from "react";
 
-const Search = ({ isSearchShow, setIsSearchShow }) => {
+const Search = () => {
+  const { isSearchDialogShow, handleSearchDialog } = useMainLayoutProvider();
   const [searchResults, setSearchResults] = useState(null);
   const apiUrl = import.meta.env.VITE_API_BASE_URL;
-
-  const handleCloseModal = () => {
-    setIsSearchShow(false);
-    setSearchResults(null);
-  };
 
   const handleSearch = async (e) => {
     e.preventDefault();
@@ -40,7 +36,7 @@ const Search = ({ isSearchShow, setIsSearchShow }) => {
 
 
   return (
-    <div className={`modal-search ${isSearchShow ? "show" : ""} `}>
+    <div className={`modal-search ${isSearchDialogShow ? "show" : ""} `}>
       <div className="modal-wrapper">
         <h3 className="modal-title">Search for products</h3>
         <p className="modal-text">
@@ -109,17 +105,12 @@ const Search = ({ isSearchShow, setIsSearchShow }) => {
         <i
           className="bi bi-x-circle"
           id="close-search"
-          onClick={handleCloseModal}
+          onClick={handleSearchDialog}
         ></i>
       </div>
-      <div className="modal-overlay" onClick={handleCloseModal}></div>
+      <div className="modal-overlay" onClick={handleSearchDialog}></div>
     </div>
   );
 };
 
 export default Search;
-
-Search.propTypes = {
-  isSearchShow: PropTypes.bool,
-  setIsSearchShow: PropTypes.func,
-};

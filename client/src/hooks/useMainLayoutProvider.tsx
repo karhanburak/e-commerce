@@ -5,8 +5,8 @@ interface MainLayoutContextType {
   isScrolled: boolean;
   isSearchShow: boolean;
   handleSearch: () => void;
-  isDialogShow: boolean;
-  handleDialog: () => void;
+  isSearchDialogShow: boolean;
+  handleSearchDialog: () => void;
 }
 
 // Create the context with default values
@@ -14,8 +14,8 @@ const MainLayoutContext = createContext<MainLayoutContextType>({
   isScrolled: false,
   isSearchShow: false,
   handleSearch: () => {},
-  isDialogShow: false,
-  handleDialog: () => {},
+  isSearchDialogShow: false,
+  handleSearchDialog: () => {},
 });
 
 // Props for the MainLayoutProvider component
@@ -27,7 +27,7 @@ interface MainLayoutProviderProps {
 export const MainLayoutProvider: React.FC<MainLayoutProviderProps> = ({ children }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSearchShow, setIsSearchShow] = useState(false);
-  const [isDialogShow, setIsDialogShow] = useState(false);
+  const [isSearchDialogShow, setIsSearchDialogShow] = useState(false);
 
   // Handle scroll event to update isScrolled state
   useEffect(() => {
@@ -49,9 +49,10 @@ export const MainLayoutProvider: React.FC<MainLayoutProviderProps> = ({ children
   }, []);
 
   // Toggle dialog visibility
-  const handleDialog = useCallback(() => {
-    setIsDialogShow((prev) => !prev);
-  }, []);
+  const handleSearchDialog = () => {
+    console.log("handleSearchDialog called: ", isSearchDialogShow); // Debugging log
+    setIsSearchDialogShow(!isSearchDialogShow);
+  };
 
   // Memoize the context value to prevent unnecessary re-renders
   const contextValue = useMemo(
@@ -59,10 +60,10 @@ export const MainLayoutProvider: React.FC<MainLayoutProviderProps> = ({ children
       isScrolled,
       isSearchShow,
       handleSearch,
-      isDialogShow,
-      handleDialog,
+      isSearchDialogShow,
+      handleSearchDialog,
     }),
-    [isScrolled, isSearchShow, isDialogShow, handleSearch, handleDialog]
+    [isScrolled, isSearchShow, isSearchDialogShow, handleSearch, handleSearchDialog]
   );
 
   return (
