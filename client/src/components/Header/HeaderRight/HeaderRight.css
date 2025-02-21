@@ -4,6 +4,10 @@
   column-gap: 24px;
 }
 
+.white-icon {
+  color: white;
+}
+
 .header-right .bi-person {
   font-size: 23px;
 }
