@@ -1,10 +1,11 @@
-import PropTypes from "prop-types";
+import React from "react";
+import "./Slider.css";
 
 const SliderItem = ({ imageSrc }) => {
   return (
-    <div className="slider-item fade">
+    <>
       <div className="slider-image">
-        <img src={imageSrc} className="img-fluid" alt="" />
+        <img src={imageSrc} className="img-fluid" alt="Slider Image" />
       </div>
       <div className="container">
         <p className="slider-title">SUMMER 2022</p>
@@ -13,12 +14,8 @@ const SliderItem = ({ imageSrc }) => {
           Explore Now
         </a>
       </div>
-    </div>
+    </>
   );
 };
 
 export default SliderItem;
-
-SliderItem.propTypes = {
-  imageSrc: PropTypes.string,
-};
